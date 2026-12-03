@@ -328,6 +328,47 @@
   .store-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
   .store-card h3{font-size:1.3rem}
   .card-actions .btn-order{width:100%}
+
+  /* ---------- Trial palette + back button 2026-12-03 (eye-comfortable, buying-friendly) ---------- */
+  /* Softens the harsh bright-orange hero to a warmer, calmer gradient; cream background, */
+  /* softer dark-brown text, and brand orange #f2620f kept only as an accent (CTAs, prices). */
+  :root{
+    --bg:#fdf8f1; --ink:#2a1e16; --ink-2:#6b564a; --line:#eedfd2;
+    --orange-soft:#ffeee0; --shadow:0 6px 20px rgba(150,70,20,.10);
+  }
+  header.top{
+    background:linear-gradient(135deg,#f47a2e 0%,#e85d10 52%,#c24a06 100%);
+    box-shadow:0 4px 16px rgba(180,70,10,.22);
+  }
+  .promo-art{
+    background:linear-gradient(135deg,#f47a2e 0%,#e85d10 52%,#c24a06 100%);
+    box-shadow:0 6px 18px rgba(150,70,20,.18);
+  }
+  .promo-art img,.logo-img{box-shadow:0 8px 20px rgba(120,40,0,.25)}
+  footer{background:#2b1a10}
+  .trial-banner{background:#2b1a10}
+  .toast{background:#2b1a10}
+  /* Prominent, chic back button: solid warm-orange pill, white text, shadow, clear spacing. */
+  /* This override also replaces the off-brand pink back button in besor3a.html. */
+  .back-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:linear-gradient(135deg,#f2620f,#d94e05);border:0;color:#fff;
+    font-weight:900;cursor:pointer;font-size:1.05rem;padding:14px 24px;
+    min-height:3.25rem;border-radius:999px;margin:14px 0 6px;
+    box-shadow:0 8px 20px rgba(220,90,10,.35),inset 0 0 0 1px rgba(255,255,255,.25);
+  }
+  .back-btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+  .back-btn:active{transform:scale(.97)}
+  .back-btn:focus-visible{outline:3px solid rgba(242,98,15,.35);outline-offset:2px}
+  @media(max-width:560px){.back-btn{width:100%}}
+  @media (prefers-color-scheme: dark){
+    .back-btn{background:linear-gradient(135deg,#ff7a2e,#e85d10);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  }
+  /* Readability: prices in darker orange instead of bright orange on white. */
+  .mi-price{color:var(--orange-dark)}
+  /* Buy CTA keeps brand orange, with a softer shadow. */
+  .btn-order{box-shadow:0 6px 16px rgba(220,90,10,.28)}
+  .cart-bar{box-shadow:0 -6px 20px rgba(150,70,20,.14)}
 </style>
 </head>
 <body>
