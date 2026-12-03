@@ -492,8 +492,38 @@
     .min-warn{background:#fdeceb;color:#8f1d12}
   }
 </style>
+
+<style id="pc-intro-style">
+#pc-splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(120% 100% at 50% 0%, #0d2b16 0%, #000 60%);color:#e8f5e9;padding:30px 22px;transition:opacity .45s ease;font-family:Tahoma, Arial, sans-serif}
+#pc-splash.pc-hide{opacity:0;pointer-events:none}
+#pc-splash .pc-logo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid #00e676;background:#000000;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+#pc-splash .pc-logo svg{width:92px;height:92px;filter:drop-shadow(0 0 18px rgba(0,230,118,.65))}
+#pc-splash .pc-name{font-size:34px;font-weight:900;letter-spacing:1px;color:#00e676;text-shadow:0 0 18px rgba(0,230,118,.85),0 0 42px rgba(0,230,118,.45);margin:14px 0 6px;direction:ltr;unicode-bidi:isolate}
+#pc-splash .pc-co{font-size:17px;font-weight:700;color:#e8f5e9}
+#pc-splash .pc-slogan{font-size:15px;color:#81c784;margin-top:10px}
+#pc-splash .pc-badge{display:inline-block;margin-top:16px;padding:7px 18px;border:1px solid #00e676;border-radius:999px;color:#e8f5e9;font-weight:800;font-size:16px;background:#1b5e20}
+#pc-splash .pc-dots{margin-top:22px;font-size:26px;letter-spacing:6px;color:#00e676}
+#pc-splash .pc-dots span{animation:pcblink 1.2s infinite}
+#pc-splash .pc-dots span:nth-child(2){animation-delay:.2s}
+#pc-splash .pc-dots span:nth-child(3){animation-delay:.4s}
+@keyframes pcblink{0%,100%{opacity:.25}50%{opacity:1}}
+#pc-splash .pc-sig{position:absolute;bottom:22px;left:0;right:0;font-size:13px;color:#81c784;line-height:1.7}
+#pc-splash .pc-sig a{color:#00e676;text-decoration:underline}
+.pc-sig{font-size:14px;line-height:1.7}
+.pc-sig a{color:#00e676}
+</style>
 </head>
 <body>
+<div id="pc-splash" onclick="this.classList.add('pc-hide');setTimeout(function(){var s=document.getElementById('pc-splash');if(s)s.remove()},450)">
+  <img class="pc-logo" src="passcode-profile-final.jpg" alt="PassCode">
+  <div class="pc-name">PassCode</div>
+  <div class="pc-co">شركة باسكود للبرمجيات وأعمال السوفت وير</div>
+  <div class="pc-slogan">تطبيقات بتسهل حياتك</div>
+  <div class="pc-badge">🛵 بسرعة</div>
+  <div class="pc-dots"><span>●</span><span>●</span><span>●</span></div>
+  <div class="pc-sig">تنفيذ شركة باسكود للبرمجة<br><a href="https://www.facebook.com/profile.php?id=100064214526128" target="_blank" rel="noopener">ابراهيم باسورد</a></div>
+</div>
+
 <div class="trial-banner">🧪 نسخة تجريبية للتصميم الجديد — للمعاينة فقط، مش النسخة الحية</div>
 
 <header class="top">
@@ -702,6 +732,8 @@
       <button onclick="showView('admin')">⚙️ إدارة محلك / لوحة التحكم</button>
     </div>
   </div>
+
+<p class="pc-sig">تنفيذ شركة باسكود للبرمجة<br><a href="https://www.facebook.com/profile.php?id=100064214526128" target="_blank" rel="noopener">ابراهيم باسورد</a></p>
 </footer>
 
 <!-- ===== Join modal ===== -->
@@ -1734,5 +1766,9 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
   loadStores();
 })();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+<script id="pc-intro-script">
+(function(){function hide(){var s=document.getElementById('pc-splash');if(!s)return;s.classList.add('pc-hide');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},500)}setTimeout(hide,2000);})();
+</script>
+</body>
 </html>
