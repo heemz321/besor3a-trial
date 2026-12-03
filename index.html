@@ -309,10 +309,14 @@
   .searchbar{position:sticky;top:0;z-index:25;background:var(--bg);padding:10px 0 12px}
   .searchbar input{border-width:3px;box-shadow:0 6px 18px rgba(180,80,20,.15);font-size:1.08rem;padding:14px 22px}
   .searchbar input:focus{box-shadow:0 0 0 4px rgba(242,98,15,.18)}
-  .cats-title{font-size:1.35rem;font-weight:900;margin:18px 0 2px;text-align:right}
-  .cats{justify-content:flex-start}
-  .cat-btn{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:96px;padding:12px 14px;border-radius:18px;font-size:1rem}
-  .cat-btn .ci{font-size:1.7rem;line-height:1}
+  .cats-title{font-size:1.35rem;font-weight:900;margin:18px 0 10px;text-align:right}
+  /* Category tiles: equal grid filling the full width (fix 2026-12-03: flex-wrap left uneven rows and a lone 7th tile) */
+  .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin:0 0 8px;justify-content:stretch;align-items:stretch}
+  .cat-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:96px;height:100%;padding:14px 8px;border-radius:20px;font-size:1.05rem;text-align:center;box-sizing:border-box}
+  .cat-btn span{line-height:1.3}
+  .cat-btn .ci{font-size:2rem;line-height:1}
+  .cat-btn:last-child{grid-column:1 / -1;flex-direction:row;min-height:64px;gap:10px}
+  @media (min-width:700px){.cats{grid-template-columns:repeat(7,minmax(0,1fr))}.cat-btn:last-child{grid-column:auto;flex-direction:column;min-height:110px;gap:6px}}
   .cat-btn.active{box-shadow:0 6px 16px rgba(242,98,15,.35)}
   .section-title{font-size:1.45rem;font-weight:900;margin:26px 0 4px}
   .stores-count{color:var(--ink-2);font-size:.95rem;margin:0 0 6px}
