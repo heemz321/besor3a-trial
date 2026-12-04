@@ -1833,7 +1833,7 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
         if(t === "كولا") return "مشروب " + n + " مثلج";
         return n + " من قسم " + t + " — إصدار محدود";
     }
-    return "من قسم " + t + " في منيو يونايتد";
+    return "من قسم " + t + " في منيو " + (currentStore && currentStore.name ? currentStore.name : "يونايتد");
   }
 
   function buildMenu(){
