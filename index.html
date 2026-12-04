@@ -1598,6 +1598,9 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
   function isQaloshStore(s){
     return !!s && /قالوش/i.test(s.name || "");
   }
+  function isCafeStore(s){
+    return !!s && ((s.category || "") === "كافيهات" || /كافيه|cafe/i.test(s.name || ""));
+  }
 
   /* ---------- Grocery + pharmacy catalog (restored from besor3a.html) ----------
      Same catalog for every supermarket / pharmacy store. Prices come verbatim
@@ -1680,7 +1683,7 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
   }
   function activeCartList(){
     if(isGroceryStore(currentStore) || isPharmacyStore(currentStore)) return gCartList();
-    if(isUnitedStore(currentStore) || isNahrStore(currentStore) || isGrillBarStore(currentStore) || isFourSeasonsStore(currentStore) || isQaloshStore(currentStore)) return cartList();
+    if(isUnitedStore(currentStore) || isNahrStore(currentStore) || isGrillBarStore(currentStore) || isFourSeasonsStore(currentStore) || isQaloshStore(currentStore) || isCafeStore(currentStore)) return cartList();
     return [];
   }
   function activeCartTotals(){
@@ -1860,7 +1863,7 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
       gd.id = "mgroup-" + g.id;
       var html = "";
       if(MENU_IMGS_MAP[g.img]){
-        html += '<img class="menu-banner" src="' + MENU_IMGS_MAP[g.img] + '" alt="صورة ' + esc(g.name) + ' في يونايتد كافيه" loading="lazy" />';
+        html += '<img class="menu-banner" src="' + MENU_IMGS_MAP[g.img] + '" alt="صورة ' + esc(g.name) + ' ' + esc(currentStore && currentStore.name ? currentStore.name : "يونايتد") + '" loading="lazy" />';
       }
       html += "<h3>" + esc(g.name) + "</h3>";
       g.sections.forEach(function(sec, si){
@@ -1948,7 +1951,7 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
   function renderCart(){
     var bar = $("cartBar"), sum = $("cartSummary"), fd = $("fDetails");
     if(!bar) return;
-    var united = isUnitedStore(currentStore) || isNahrStore(currentStore) || isGrillBarStore(currentStore) || isFourSeasonsStore(currentStore) || isQaloshStore(currentStore);
+    var united = isUnitedStore(currentStore) || isNahrStore(currentStore) || isGrillBarStore(currentStore) || isFourSeasonsStore(currentStore) || isQaloshStore(currentStore) || isCafeStore(currentStore);
     var priced = united || isGroceryStore(currentStore) || isPharmacyStore(currentStore);
     var t = priced ? activeCartTotals() : cartTotals();
     var storeVisible = $("view-store").classList.contains("show");
@@ -1990,6 +1993,7 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
     else if(isNahrStore(s) && typeof NAHR_MENU !== "undefined") target = NAHR_MENU;
     else if(isQaloshStore(s) && typeof QALOSH_MENU !== "undefined") target = QALOSH_MENU;
     else if(isUnitedStore(s) && typeof UNITED_MENU !== "undefined") target = UNITED_MENU;
+    else if(isCafeStore(s) && typeof UNITED_MENU !== "undefined") target = UNITED_MENU;
     if(target){
       var storeKey = s.id || s.name || "";
       if(MENU !== target || menuBuiltFor !== storeKey){
