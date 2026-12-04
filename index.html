@@ -370,6 +370,27 @@
   .btn-order{box-shadow:0 6px 16px rgba(0,0,0,.28)}
   .cart-bar{box-shadow:0 -6px 20px rgba(0,0,0,.14)}
 
+  /* ---------- Grocery catalog (restored from besor3a.html) ---------- */
+  .grocery-tabs{display:flex;gap:8px;margin:12px 0 2px}
+  .gtab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;min-height:2.6rem}
+  .gtab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .grocery-head h3{font-size:1.45rem;font-weight:900;margin:6px 0 2px}
+  .grocery-note{color:var(--ink-2);font-size:.92rem;margin:0 0 10px}
+  .grocery-search{display:flex;max-width:520px;margin:10px 0 4px}
+  .grocery-search input{flex:1;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem}
+  .grocery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+  @media(min-width:760px){.grocery-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .gp{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .gp-img{overflow:hidden;aspect-ratio:1/1;background:#fff}
+  .gp-img img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.45);transform-origin:84% 87%}
+  .gp-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .gp-name{font-weight:900;font-size:.98rem;line-height:1.45}
+  .gp-meta{color:var(--ink-2);font-size:.83rem}
+  .gp-cat{align-self:flex-start;background:var(--brand-soft);color:var(--brand-dark);font-weight:800;font-size:.72rem;padding:2px 10px;border-radius:999px}
+  .gp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+  .gp-price{color:var(--brand);font-weight:900;font-size:1.08rem;white-space:nowrap}
+  .grocery-empty{text-align:center;color:var(--ink-2);padding:22px 10px;font-weight:700}
+
   /* ---------- Top delivery-app copy 2026-12-03 (Mr Ibrahim chose this style exactly) ---------- */
   /* بسرعة branding kept, Arabic RTL, Samannoud stores. No other app branding/logo/name. */
   /* White canvas #ffffff, black #000000, muted #545454, hairline #eeeeee, soft #f6f6f6. */
@@ -594,6 +615,23 @@
     <div id="menuArea" style="display:none">
       <div class="menu-chips" id="menuChips" role="group" aria-label="أقسام منيو يونايتد"></div>
       <div id="menuGroups"></div>
+    </div>
+
+    <div id="groceryArea" style="display:none">
+      <div class="grocery-head">
+        <h3 id="groceryTitle">منتجات السوبر ماركت 🧺</h3>
+        <p class="grocery-note">نفس المنتجات ونفس الأسعار في كل سوبر ماركتات بسرعة — اختار منتجاتك بالكميات وكمّل طلبك تحت.</p>
+      </div>
+      <div class="grocery-tabs" role="tablist" aria-label="أقسام الكتالوج">
+        <button type="button" class="gtab active" id="gTabGrocery" role="tab">سوبر ماركت 🧺</button>
+        <button type="button" class="gtab" id="gTabPharmacy" role="tab">صيدليات 💊</button>
+      </div>
+      <div class="menu-chips" id="groceryChips" role="group" aria-label="أقسام منتجات السوبر ماركت"></div>
+      <div class="grocery-search">
+        <input id="grocerySearch" type="search" placeholder="دوّر على منتج… مثال: أرز، لبن، شاي" aria-label="بحث في منتجات السوبر ماركت" />
+      </div>
+      <div class="grocery-grid" id="groceryGrid"></div>
+      <div class="grocery-empty" id="groceryEmpty" style="display:none">مفيش منتجات مطابقة لبحثك 🔍</div>
     </div>
 
     <div class="panel">
@@ -839,8 +877,9 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="besor3a-catalog-data.js"></script>
 <script>
-var UNITED_MENU = {"store": "يونايتد", "note": "بيانات منيو يونايتد كافيه المؤكدة بالكامل 2026-11-30 — الأسعار بالجنيه المصري. صيغة الصنف: [الاسم، السعر] أو [الاسم، [سعر1، سعر2]، مقاسات، وصف]. المقاسات الافتراضية للقسم في حقل sizes. الصور في menu-images/web/ ومفتاح img هو اسم الملف بدون الامتداد.", "groups": [
+  var UNITED_MENU = {"store": "يونايتد", "note": "بيانات منيو يونايتد كافيه المؤكدة بالكامل 2026-11-30 — الأسعار بالجنيه المصري. صيغة الصنف: [الاسم، السعر] أو [الاسم، [سعر1، سعر2]، مقاسات، وصف]. المقاسات الافتراضية للقسم في حقل sizes. الصور في menu-images/web/ ومفتاح img هو اسم الملف بدون الامتداد.", "groups": [
 {"id": "limited", "short": "مميز", "name": "Limited Edition", "img": "cold-drinks", "sections": [
 {"t": "بوبا", "note": "النكهات (فترة تجريبية): بلوبيري، باشون فروت، خوخ، فراولة، مانجو، كوفي — يُفضل استخدام (كوب بوبا) داخل مشروبات القهوة فقط", "items": [["إضافة بوبا 60 جرام", 45], ["إضافة بوبا 30 جرام", 30]]},
 {"t": "كولا", "items": [["شيري كولا", 85]]},
@@ -1069,6 +1108,9 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
   function openStore(id){
     var s = allStores.find(function(x){ return x.id === id; });
     if(!s) return;
+    /* An order belongs to one store: clear the carts when moving to a
+       different store (same-store reopen keeps the cart). */
+    if(currentStore && currentStore.id !== s.id){ cart = {}; gcart = {}; }
     currentStore = s;
     $("stCategory").textContent = s.category || "محل";
     $("stName").textContent = s.name;
@@ -1098,7 +1140,7 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
     var details = $("fDetails").value.trim();
     var fulfill = document.querySelector('input[name="fulfill"]:checked').value;
     var address = $("fAddress").value.trim();
-    var menuLines = isUnitedStore(currentStore) ? cartList() : [];
+    var menuLines = activeCartList();
     var hasCart = menuLines.length > 0;
     if(!name || !phone || (!details && !hasCart)){ showErr("orderErr", "من فضلك املأ الاسم ورقم الموبايل وتفاصيل الطلب."); return; }
     if(!/^01[0-9]{9}$/.test(phone.replace(/\s/g,""))){ showErr("orderErr", "رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 01."); return; }
@@ -1106,10 +1148,10 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
     var btn = $("orderSubmit");
     btn.disabled = true; btn.textContent = "بيتسجل طلبك…";
     var storeNameForOrder = currentStore.name || "";
-    var orderTotal = hasCart ? cartTotals().total : 0;
+    var orderTotal = hasCart ? activeCartTotals().total : 0;
     var orderText = details;
     if(hasCart){
-      orderText = cartLinesText() + "\nالإجمالي: " + orderTotal + " جنيه" +
+      orderText = activeCartLinesText() + "\nالإجمالي: " + orderTotal + " جنيه" +
         (details ? "\nملاحظات إضافية: " + details : "");
     }
     var items = [{ text: orderText, fulfillment: fulfill, address: address || "استلام من المحل", payment: "كاش" }];
@@ -1148,6 +1190,9 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
         if(hasCart){
           cart = {};
           Object.keys(MENU_INDEX).forEach(refreshCard);
+          gcart = {};
+          GROCERY_PRODUCTS.forEach(function(pr){ gRefreshCard(pr.id); });
+          PHARMACY_PRODUCTS.forEach(function(pr){ gRefreshCard(pr.id); });
           renderCart();
         }
         toast("اتسجل طلبك بنجاح 🎉");
@@ -1539,6 +1584,190 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
   function isUnitedStore(s){
     return !!s && /يونايتد|united/i.test(s.name || "");
   }
+
+  /* ---------- Grocery + pharmacy catalog (restored from besor3a.html) ----------
+     Same catalog for every supermarket / pharmacy store. Prices come verbatim
+     from besor3a-catalog-data.js (146 supermarket + 55 pharmacy items).
+     No delivery fee and no minimum order are added here. */
+  var GROCERY_CATS = ["الكل","حبوب وبقالة","زيوت وسمن","ألبان وجبن وبيض","مشروبات","معلبات","بسكويت وحلويات","منظفات","مجمدات","ورقيات","خضار وفاكهة"];
+  var PHARMACY_CATS = ["الكل","صيدليات وتجميل"];
+  var gTab = "grocery";
+  var gcart = {};
+  var gActiveCat = "الكل";
+  var groceryBuilt = false;
+  var gForcedPharmacy = false;
+  function isGroceryStore(s){
+    return !!s && (s.category || "") === "سوبر ماركت";
+  }
+  function isPharmacyStore(s){
+    return !!s && (s.category || "") === "صيدليات";
+  }
+  function hasCatalog(s){ return isUnitedStore(s) || isGroceryStore(s) || isPharmacyStore(s); }
+  function fmtPrice(n){
+    var v = Math.round((+n || 0) * 100) / 100;
+    return (v % 1 === 0) ? String(v) : v.toFixed(2);
+  }
+  function gProduct(id){
+    for(var i = 0; i < GROCERY_PRODUCTS.length; i++) if(GROCERY_PRODUCTS[i].id === id) return GROCERY_PRODUCTS[i];
+    for(var j = 0; j < PHARMACY_PRODUCTS.length; j++) if(PHARMACY_PRODUCTS[j].id === id) return PHARMACY_PRODUCTS[j];
+    return null;
+  }
+  function gCatalog(){
+    return gTab === "pharmacy" ? PHARMACY_PRODUCTS : GROCERY_PRODUCTS;
+  }
+  function gCats(){
+    return gTab === "pharmacy" ? PHARMACY_CATS : GROCERY_CATS;
+  }
+  function gBuildChips(){
+    var chips = $("groceryChips");
+    if(!chips) return;
+    chips.innerHTML = "";
+    gCats().forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "menu-chip" + (c === gActiveCat ? " active" : "");
+      b.textContent = c;
+      b.setAttribute("data-gcat", c);
+      chips.appendChild(b);
+    });
+  }
+  function gSetTab(tab){
+    if(tab !== "grocery" && tab !== "pharmacy") return;
+    gTab = tab;
+    gActiveCat = "الكل";
+    var tg = $("gTabGrocery"), tp = $("gTabPharmacy");
+    if(tg) tg.classList.toggle("active", tab === "grocery");
+    if(tp) tp.classList.toggle("active", tab === "pharmacy");
+    var title = $("groceryTitle");
+    if(title) title.textContent = tab === "pharmacy" ? "منتجات الصيدليات 💊" : "منتجات السوبر ماركت 🧺";
+    var search = $("grocerySearch");
+    if(search){
+      search.value = "";
+      search.placeholder = tab === "pharmacy" ? "دوّر على منتج… مثال: شامبو، كريم، معجون أسنان" : "دوّر على منتج… مثال: أرز، لبن، شاي";
+      search.setAttribute("aria-label", tab === "pharmacy" ? "بحث في منتجات الصيدليات" : "بحث في منتجات السوبر ماركت");
+    }
+    var chips = $("groceryChips");
+    if(chips) chips.setAttribute("aria-label", tab === "pharmacy" ? "أقسام منتجات الصيدليات" : "أقسام منتجات السوبر ماركت");
+    gBuildChips();
+    renderGroceryGrid();
+  }
+  function gCartList(){
+    return Object.keys(gcart).map(function(k){ return gcart[k]; });
+  }
+  function gCartTotals(){
+    var count = 0, total = 0;
+    gCartList().forEach(function(en){ count += en.qty; total += en.qty * en.price; });
+    return { count: count, total: Math.round(total * 100) / 100 };
+  }
+  function gCartLinesText(){
+    return gCartList().map(function(en){
+      return "• " + en.name + (en.size ? " (" + en.size + ")" : "") + " × " + en.qty + " = " + fmtPrice(en.qty * en.price) + " ج.م";
+    }).join("\n");
+  }
+  function activeCartList(){
+    if(isGroceryStore(currentStore) || isPharmacyStore(currentStore)) return gCartList();
+    if(isUnitedStore(currentStore)) return cartList();
+    return [];
+  }
+  function activeCartTotals(){
+    if(isGroceryStore(currentStore) || isPharmacyStore(currentStore)) return gCartTotals();
+    return cartTotals();
+  }
+  function activeCartLinesText(){
+    if(isGroceryStore(currentStore) || isPharmacyStore(currentStore)) return gCartLinesText();
+    return cartLinesText();
+  }
+  function buildGrocery(){
+    if(groceryBuilt) return;
+    groceryBuilt = true;
+    var chips = $("groceryChips"), grid = $("groceryGrid");
+    gBuildChips();
+    var tg = $("gTabGrocery"), tp = $("gTabPharmacy");
+    if(tg) tg.addEventListener("click", function(){ gSetTab("grocery"); });
+    if(tp) tp.addEventListener("click", function(){ gSetTab("pharmacy"); });
+    chips.addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest("[data-gcat]") : null;
+      if(!btn) return;
+      gActiveCat = btn.getAttribute("data-gcat");
+      chips.querySelectorAll(".menu-chip").forEach(function(x){ x.classList.toggle("active", x === btn); });
+      renderGroceryGrid();
+    });
+    grid.addEventListener("click", function(e){
+      var card = e.target.closest ? e.target.closest("[data-gid]") : null;
+      if(!card) return;
+      var id = card.getAttribute("data-gid");
+      if(e.target.closest("[data-ginc]")) gChangeQty(id, 1);
+      else if(e.target.closest("[data-gdec]")) gChangeQty(id, -1);
+    });
+    var search = $("grocerySearch");
+    if(search) search.addEventListener("input", renderGroceryGrid);
+    renderGroceryGrid();
+  }
+  function renderGroceryGrid(){
+    var grid = $("groceryGrid"), empty = $("groceryEmpty");
+    if(!grid) return;
+    var q = ($("grocerySearch") ? $("grocerySearch").value.trim() : "");
+    var list = gCatalog().filter(function(pr){
+      if(gActiveCat !== "الكل" && pr.category !== gActiveCat) return false;
+      if(!q) return true;
+      var hay = (pr.name + " " + (pr.brand || "") + " " + pr.category).toLowerCase();
+      return hay.indexOf(q.toLowerCase()) !== -1;
+    });
+    if(empty) empty.style.display = list.length ? "none" : "block";
+    grid.innerHTML = list.map(function(pr){
+      var qty = gcart[pr.id] ? gcart[pr.id].qty : 0;
+      return '<div class="gp" data-gid="' + pr.id + '">' +
+        '<div class="gp-img"><img src="' + pr.img + '" alt="صورة ' + esc(pr.name) + '" loading="lazy" /></div>' +
+        '<div class="gp-body">' +
+          '<span class="gp-cat">' + esc(pr.category) + '</span>' +
+          '<div class="gp-name">' + esc(pr.name) + '</div>' +
+          '<div class="gp-meta">' + esc(((pr.brand ? pr.brand + " · " : "") + pr.size)) + '</div>' +
+          '<div class="gp-row"><span class="gp-price">' + fmtPrice(pr.price) + ' ج.م</span>' +
+          '<span class="qty"><button type="button" data-gdec aria-label="تقليل كمية ' + esc(pr.name) + '">−</button><span class="qn">' + qty + '</span><button type="button" data-ginc aria-label="زيادة كمية ' + esc(pr.name) + '">+</button></span></div>' +
+        '</div></div>';
+    }).join("");
+  }
+  function gRefreshCard(id){
+    var card = document.querySelector('[data-gid="' + id + '"]');
+    if(!card) return;
+    var qn = card.querySelector(".qn");
+    if(qn) qn.textContent = gcart[id] ? gcart[id].qty : 0;
+  }
+  function gChangeQty(id, delta){
+    var pr = gProduct(id);
+    if(!pr) return;
+    var entry = gcart[id];
+    var qty = (entry ? entry.qty : 0) + delta;
+    if(qty <= 0) delete gcart[id];
+    else gcart[id] = { name: pr.name, size: pr.size, price: pr.price, qty: qty };
+    gRefreshCard(id);
+    renderCart();
+  }
+  function setupGrocery(s){
+    var area = $("groceryArea");
+    if(!area) return;
+    var tabs = area.querySelector(".grocery-tabs");
+    var note = area.querySelector(".grocery-note");
+    if(isPharmacyStore(s)){
+      buildGrocery();
+      gSetTab("pharmacy");
+      gForcedPharmacy = true;
+      if(tabs) tabs.style.display = "none";
+      if(note) note.textContent = "منتجات العناية والتجميل والصيدلية — اختار منتجاتك بالكميات وكمّل طلبك تحت.";
+      area.style.display = "block";
+      PHARMACY_PRODUCTS.forEach(function(pr){ gRefreshCard(pr.id); });
+    } else if(isGroceryStore(s)){
+      if(tabs) tabs.style.display = "";
+      if(note) note.textContent = "نفس المنتجات ونفس الأسعار في كل سوبر ماركتات بسرعة — اختار منتجاتك بالكميات وكمّل طلبك تحت.";
+      buildGrocery();
+      if(gForcedPharmacy){ gSetTab("grocery"); gForcedPharmacy = false; }
+      area.style.display = "block";
+      GROCERY_PRODUCTS.forEach(function(pr){ gRefreshCard(pr.id); });
+      PHARMACY_PRODUCTS.forEach(function(pr){ gRefreshCard(pr.id); });
+    } else {
+      area.style.display = "none";
+    }
+  }
   function itemSizes(section, item){
     if(!Array.isArray(item[1])) return null;
     if(Array.isArray(item[2]) && item[2].length) return item[2];
@@ -1705,10 +1934,11 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
   function renderCart(){
     var bar = $("cartBar"), sum = $("cartSummary"), fd = $("fDetails");
     if(!bar) return;
-    var t = cartTotals();
     var united = isUnitedStore(currentStore);
+    var priced = united || isGroceryStore(currentStore) || isPharmacyStore(currentStore);
+    var t = priced ? activeCartTotals() : cartTotals();
     var storeVisible = $("view-store").classList.contains("show");
-    var showBar = united && storeVisible && t.count > 0;
+    var showBar = priced && storeVisible && t.count > 0;
     bar.style.display = showBar ? "flex" : "none";
     document.body.classList.toggle("has-cart", showBar);
     if(t.count > 0){
@@ -1716,10 +1946,10 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
       $("cartTotal").textContent = "الإجمالي: " + t.total + " جنيه";
     }
     if(sum){
-      if(united && t.count > 0){
+      if(priced && t.count > 0){
         sum.style.display = "block";
-        sum.innerHTML = '<div class="cs-title">طلبك من المنيو 🧾</div>' +
-          cartList().map(function(en){
+        sum.innerHTML = '<div class="cs-title">' + (isPharmacyStore(currentStore) ? "طلبك من منتجات الصيدلية 💊" : isGroceryStore(currentStore) ? "طلبك من منتجات السوبر ماركت 🧺" : "طلبك من المنيو 🧾") + '</div>' +
+          activeCartList().map(function(en){
             return '<div class="cs-line"><span>' + esc(en.name) + (en.size ? " (" + esc(en.size) + ")" : "") + " × " + en.qty + '</span><span>' + (en.qty * en.price) + " ج</span></div>";
           }).join("") +
           '<div class="cs-total"><span>الإجمالي</span><span>' + t.total + " جنيه</span></div>" +
@@ -1730,7 +1960,7 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
       }
     }
     if(fd){
-      var cartActive = united && t.count > 0;
+      var cartActive = priced && t.count > 0;
       fd.required = !cartActive;
       fd.placeholder = cartActive
         ? "أي ملاحظات إضافية على طلبك؟ (اختياري)"
@@ -1747,6 +1977,7 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
     } else {
       area.style.display = "none";
     }
+    setupGrocery(s);
     renderCart();
   }
   window.completeOrder = function(){
