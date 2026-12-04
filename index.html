@@ -610,7 +610,7 @@
     </div>
 
     <div id="menuArea" style="display:none">
-      <div class="menu-chips" id="menuChips" role="group" aria-label="أقسام منيو يونايتد"></div>
+      <div class="menu-chips" id="menuChips" role="group" aria-label="أقسام المنيو"></div>
       <div id="menuGroups"></div>
     </div>
 
@@ -1812,9 +1812,9 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
         if(t === "سينامون رول") return "سينامون رول بنكهة " + n;
         if(t === "مولتن كيك") return "مولتن كيك " + n + " سايح من جوه";
         if(t === "شوكليت براوني") return n === "كلاسيك" ? "براوني شوكولاتة كلاسيك" : "براوني بصوص " + n;
-        return n + " من الحلويات الكلاسيك في يونايتد";
+        return n + " من الحلويات الكلاسيك في " + (currentStore && currentStore.name ? currentStore.name : "يونايتد");
       case "hot-coffee":
-        if(t.indexOf("مشروبات القهوة") === 0) return "قهوة " + n + " مختصة من يونايتد";
+        if(t.indexOf("مشروبات القهوة") === 0) return "قهوة " + n + " مختصة من " + (currentStore && currentStore.name ? currentStore.name : "يونايتد");
         return "مشروب " + n + " ساخن";
       case "cold-drinks":
         if(t === "ميلك شيك") return "ميلك شيك " + n + " مثلج";
@@ -2001,6 +2001,8 @@ var MENU_IMGS = {"cold-drinks": "data:image/webp;base64,UklGRho7AQBXRUJQVlA4IA47
         cart = {};
       }
       buildMenu();
+      var chipsEl = $("menuChips");
+      if(chipsEl) chipsEl.setAttribute("aria-label", "أقسام منيو " + (s.name || "يونايتد"));
       area.style.display = "block";
       Object.keys(MENU_INDEX).forEach(refreshCard);
     } else {
